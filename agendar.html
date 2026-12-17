@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Agendar Horário | Tiquinho Barber</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&display=swap" />
   <link rel="stylesheet" href="sistema.css" />
 </head>
 <body>
@@ -61,7 +62,7 @@
     <!-- PAINEL DE AGENDAMENTO (OCULTO ATÉ LOGAR) -->
     <section id="booking-section" class="hidden">
       <div class="card">
-        <h2>Novo Agendamento — Olá, <span id="user-name-display">Cliente</span>!</h2>
+        <h2>Novo Agendamento — Olá, seja bem-vindo <span id="user-name-display">Cliente</span>!</h2>
         
         <div class="form-group">
           <label>1. Escolha o Serviço</label>
@@ -72,7 +73,8 @@
 
         <div class="form-group">
           <label>2. Escolha a Data</label>
-          <input type="date" id="input-data" />
+          <input type="date" id="input-data" class="hidden" />
+          <div id="calendario" class="calendario"></div>
         </div>
 
         <div class="form-group">
@@ -94,5 +96,6 @@
     </section>
   </main>
 
+  <script src="js/calendario.js"></script>
   <script type="module" src="js/agendar.js"></script>                                                                                           </body>
 </html>

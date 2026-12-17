@@ -252,55 +252,72 @@ input:focus, select:focus {
 .mt-1 { margin-top: 1rem; }
 .tabs { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
 
-/* Destaque da hero alinhado às cores da logo + flutuação forte */
+/* Destaque da hero: TB / TIQUINHO / ---- BARBER ---- */
 .hero-titulo-logo {
+  --ouro: linear-gradient(180deg, #f5dc82 0%, var(--gold) 52%, #9e7b1b 100%);
   display: inline-flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
-  font-family: 'Cinzel', Georgia, serif;
+  align-items: center;
+  gap: 0;
+  line-height: 1;
+  text-align: center;
   animation: flutuarHero 2.6s ease-in-out infinite;
   will-change: transform, filter;
 }
 
-.hero-marca-principal {
+/* TB */
+.hero-titulo-logo .hero-monograma {
   display: block;
-  font-size: clamp(2.4rem, 6vw, 4.5rem);
-  font-weight: 800;
-  line-height: 1.02;
-  letter-spacing: 0.06em;
-  color: var(--gold);
-  background: linear-gradient(180deg, #f5dc82 0%, var(--gold) 52%, #9e7b1b 100%);
+  font-family: 'Cinzel', Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(3.5rem, 9vw, 6rem);
+  letter-spacing: -0.08em;
+  margin-bottom: 0.1em;
+  background: var(--ouro);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
   filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.85));
 }
 
-.hero-marca-sub {
-  display: inline-flex;
+/* TIQUINHO */
+.hero-titulo-logo .hero-marca-principal {
+  display: block;
+  font-family: 'Cinzel', Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(2rem, 5.5vw, 4rem);
+  line-height: 1.02;
+  letter-spacing: 0.04em;
+  background: var(--ouro);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.85));
+}
+
+/* ---- BARBER ---- */
+.hero-titulo-logo .hero-marca-sub {
+  display: flex;
   align-items: center;
-  gap: 12px;
-  width: 100%;
-  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-  font-size: clamp(0.9rem, 1.7vw, 1.25rem);
+  justify-content: center;
+  align-self: stretch;
+  gap: clamp(0.6rem, 2vw, 1.2rem);
+  margin-top: 0.5em;
+  font-family: 'Montserrat', 'Segoe UI', system-ui, sans-serif;
+  font-size: clamp(0.9rem, 2vw, 1.4rem);
   font-weight: 600;
-  letter-spacing: 0.42em;
+  letter-spacing: 0.35em;
   text-transform: uppercase;
   color: var(--gold);
   text-shadow: 0 3px 10px rgba(0, 0, 0, 0.9);
 }
 
-.hero-marca-sub::before,
-.hero-marca-sub::after {
+.hero-titulo-logo .hero-marca-sub::before,
+.hero-titulo-logo .hero-marca-sub::after {
   content: "";
   flex: 1;
-  height: 1px;
-  background: linear-gradient(90deg, rgba(212, 175, 55, 0.15), rgba(212, 175, 55, 0.85));
-}
-
-.hero-marca-sub::after {
-  background: linear-gradient(90deg, rgba(212, 175, 55, 0.85), rgba(212, 175, 55, 0.15));
+  height: 3px;
+  background: var(--gold);
 }
 
 .hero-subtitulo-logo {
@@ -322,12 +339,8 @@ input:focus, select:focus {
 }
 
 @keyframes flutuarSubtituloHero {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
+  0%, 100% { transform: translateY(0px); }
+  50%      { transform: translateY(-10px); }
 }
 
 /* Tesoura 3D flutuando */
@@ -372,12 +385,8 @@ input:focus, select:focus {
 }
 
 @keyframes girarIcone {
-  from {
-    transform: rotateY(0deg);
-  }
-  to {
-    transform: rotateY(360deg);
-  }
+  from { transform: rotateY(0deg); }
+  to   { transform: rotateY(360deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -388,3 +397,73 @@ input:focus, select:focus {
     animation: none;
   }
 }
+
+/* ===== Calendário de agendamento ===== */
+.calendario {
+  max-width: 420px;
+  background: linear-gradient(180deg, #1f1e1a, var(--bg-dark));
+  border: 1px solid var(--gold);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55), inset 0 0 0 4px rgba(212, 175, 55, 0.08);
+}
+.calendario::before { /* faixa de poste de barbeiro */
+  content: "";
+  display: block;
+  height: 8px;
+  background: repeating-linear-gradient(135deg, #b3262d 0 10px, #f4f4f6 10px 20px, #1d3f8f 20px 30px, #f4f4f6 30px 40px);
+}
+.cal-topo { display: flex; align-items: center; justify-content: space-between; padding: 1rem 1rem 0.75rem; }
+.cal-mes { font-family: 'Cinzel', Georgia, serif; font-size: 1.2rem; color: var(--gold); text-transform: capitalize; }
+.cal-nav {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--gold);
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+.cal-nav:hover:not(:disabled) { border-color: var(--gold); }
+.cal-nav:disabled { opacity: 0.25; cursor: default; }
+.cal-grade { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; padding: 0 0.75rem; justify-items: center; }
+.cal-semana { font-size: 0.75rem; color: var(--text-muted); padding-bottom: 0.5rem; }
+.cal-dias { padding-top: 0.5rem; padding-bottom: 0.75rem; border-top: 1px solid rgba(212, 175, 55, 0.25); }
+.cal-dia {
+  width: 100%; max-width: 44px; aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  background: var(--bg-input);
+  color: var(--text-main);
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.15s;
+}
+.cal-dia:hover:not(:disabled) { border-color: var(--gold); transform: translateY(-2px); }
+.cal-dia.hoje { border-color: var(--gold); color: var(--gold); }
+.cal-dia[aria-pressed="true"] {
+  background: linear-gradient(180deg, #f5dc82, var(--gold) 55%, #9e7b1b);
+  color: #000;
+  box-shadow: 0 0 14px rgba(212, 175, 55, 0.6);
+}
+.cal-dia:disabled { background: transparent; color: #55555f; cursor: not-allowed; }
+.cal-nav:focus-visible, .cal-dia:focus-visible { outline: 2px solid var(--text-main); outline-offset: 2px; }
+.cal-rodape { text-align: center; padding: 0.75rem; font-size: 0.85rem; color: var(--text-muted); border-top: 1px solid var(--border); }
+@media (prefers-reduced-motion: reduce) { .cal-dia { transition: none; } }
+
+.cal-campo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 420px;
+  padding: 0.75rem;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text-main);
+  font-size: 1rem;
+  cursor: pointer;
+}
+.cal-campo:hover, .cal-campo:focus-visible, .cal-campo[aria-expanded="true"] { border-color: var(--gold); outline: none; }
+.cal-campo + .calendario { margin-top: 0.5rem; }

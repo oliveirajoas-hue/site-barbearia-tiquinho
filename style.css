@@ -161,13 +161,6 @@ h1, h2, h3 {
     max-width: 1200px;
 }
 
-.hero h1 {
-    font-size: clamp(2.6rem, 7vw, 5.2rem);
-    font-weight: 800;
-    max-width: 12ch;
-    text-shadow: 2px 2px 14px rgba(0, 0, 0, 0.8);
-}
-
 .hero p {
     font-size: clamp(1.05rem, 2vw, 1.3rem);
     max-width: 46ch;
@@ -175,17 +168,85 @@ h1, h2, h3 {
     text-shadow: 1px 1px 8px rgba(0, 0, 0, 0.8);
 }
 
-/* Destaque da hero alinhado às cores da logo e flutuando */
-.hero-titulo-logo {
-    color: var(--latao);
-    background: linear-gradient(135deg, #ffd166 0%, var(--latao) 52%, var(--latao-escuro) 100%);
+/* Logo da hero: TB / TIQUINHO / ---- BARBER ---- */
+.hero .hero-titulo-logo {
+    --ouro-brilho: #e4be77;
+    --ouro-logo: #c9a25a;
+    --ouro-sombra: #96703f;
+    --ouro: linear-gradient(180deg, var(--ouro-brilho) 0%, var(--ouro-logo) 50%, var(--ouro-sombra) 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0;                  /* use "0 auto" para centralizar o bloco */
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+    animation: flutuarHero 3.6s ease-in-out infinite;
+    will-change: transform, filter;
+}
+
+/* TB */
+.hero .hero-titulo-logo .hero-monograma {
+    display: block;
+    font-family: 'Cinzel', Georgia, serif;
+    font-weight: 700;
+    font-size: clamp(3.5rem, 9vw, 6rem);
+    letter-spacing: -0.08em;
+    margin-bottom: 0.1em;
+    background: var(--ouro);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
     filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.7));
-    letter-spacing: 1px;
-    animation: flutuarHero 3.6s ease-in-out infinite;
-    will-change: transform, filter;
+}
+
+/* B menor que o T, alinhado pela base (igual à logo) */
+.hero .hero-titulo-logo .hero-monograma .hero-monograma-b {
+    font-size: 0.82em;      /* diminua para 0.75em se quiser ainda menor */
+    letter-spacing: 0;
+    margin-left: -0.22em;   /* cola o B no T (mais negativo = mais sobreposto) */
+}
+
+/* TIQUINHO */
+.hero .hero-titulo-logo .hero-marca-principal {
+    display: block;
+    font-family: 'Cinzel', Georgia, serif;
+    font-weight: 700;
+    font-size: clamp(2rem, 5.5vw, 4rem);
+    letter-spacing: 0.04em;
+    background: var(--ouro);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.7));
+}
+
+/* ---- BARBER ---- */
+.hero .hero-titulo-logo .hero-marca-sub {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: stretch;        /* mesma largura do TIQUINHO */
+    gap: clamp(0.6rem, 2vw, 1.2rem);
+    margin-top: 0.5em;
+    font-family: 'Montserrat', var(--fonte-texto);
+    font-weight: 600;
+    font-size: clamp(0.9rem, 2vw, 1.4rem);
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--ouro-logo);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+}
+
+.hero .hero-titulo-logo .hero-marca-sub::before,
+.hero .hero-titulo-logo .hero-marca-sub::after {
+    content: "";
+    flex: 1;
+    height: 3px;
+    background: var(--ouro);
 }
 
 .hero-subtitulo-logo {

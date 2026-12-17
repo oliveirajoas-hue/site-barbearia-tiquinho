@@ -2,10 +2,7 @@ import {
   auth,
   db,
   ADMIN_EMAIL,
-  HORARIOS_PADRAO,
-  hojeLocal,
-  formatarData,
-  esc,
+  SERVICOS,
 } from "./firebase-config.js";
 
 import {
@@ -19,32 +16,35 @@ import {
   doc,
   addDoc,
   updateDoc,
+  deleteDoc,
   onSnapshot,
   serverTimestamp,
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-// Elementos conforme administrador.html
-const loginSection = document.getElementById("admin-login-section");
-const dashboard = document.getElementById("admin-dashboard");
-const btnLogout = document.getElementById("btn-logout");
-const formLogin = document.getElementById("form-admin-login");
-const inputSenha = document.getElementById("admin-senha");
+// Funções auxiliares
+function hojeLocal() {
+  const agora = new Date();
+  const ano = agora.getFullYear();
+  const mes = String(agora.getMonth() + 1).padStart(2, "0");
+  const dia = String(agora.getDate()).padStart(2, "0");
+  return `${ano}-${mes}-${dia}`;
+}
 
-const statHoje = document.getElementById("stat-hoje");
-const statFaturamento = document.getElementById("stat-faturamento");
-const statClientes = document.getElementById("stat-clientes");
+function formatarData(dataISO) {
+  if (!dataISO) return "";
+  const partes = String(dataISO).split("-");
+  if (partes.length !== 3) return dataISO;
+  return `${partes[2]}/${String(partes[1]).padStart(2, "0")}/${partes[0]}`;
+}
 
-const bloquearSelect = document.getElementById("bloquear-horario-select");
-const bloquearMotivo = document.getElementById("bloquear-motivo");
-const btnBloquear = document.getElementById("btn-bloquear-horario");
-
-const filtroData = document.getElementById("filtro-data");
-const btnLimpar = document.getElementById("btn-limpar-filtro");
-const lista = document.getElementById("lista-agendamentos-admin");
-
-let todosItens = [];
-let unsubscribeAgendamentos = null;
-let painelIniciado = false;
+function esc(valor) {
+  return String(valor ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
 
 function formatarMoeda(valor) {
   return Number(valor || 0).toLocaleString("pt-BR", {
@@ -53,300 +53,273 @@ function formatarMoeda(valor) {
   });
 }
 
-function mostrarPainel(autenticadoAdmin) {
-  if (autenticadoAdmin) {
-    loginSection.classList.add("hidden");
-    dashboard.classList.remove("hidden");
-    btnLogout.classList.remove("hidden");
-  } else {
-    loginSection.classList.remove("hidden");
-    dashboard.classList.add("hidden");
-    btnLogout.classList.add("hidden");
+// ---------- Horários por dia da semana ----------
+function gerarHorarios(inicio, fim) {
+  const lista = [];
+  for (let h = inicio; h <= fim; h++) {
+    lista.push(`${String(h).padStart(2, "0")}:00`);
   }
+  return lista;
 }
 
-function popularSelectBloqueio() {
-  if (!bloquearSelect) return;
-  bloquearSelect.innerHTML = HORARIOS_PADRAO
-    .map((h) => `<option value="${esc(h)}">${esc(h)}</option>`)
-    .join("");
+function horariosDoDia(dataISO) {
+  if (!dataISO) return [];
+  const [ano, mes, dia] = dataISO.split("-").map(Number);
+  const diaSemana = new Date(ano, mes - 1, dia).getDay();
+
+  if (diaSemana === 1 || diaSemana === 2) return []; // segunda e terça: folga
+  if (diaSemana === 0) return gerarHorarios(7, 12); // domingo: 07:00 às 12:00
+  if (diaSemana === 6) return [...gerarHorarios(7, 11), ...gerarHorarios(14, 22)]; // sábado: 07:00 às 11:00 e 14:00 às 22:00
+  return [...gerarHorarios(8, 11), ...gerarHorarios(14, 21)]; // quarta a sexta: 08:00 às 11:00 e 14:00 às 21:00
 }
 
-function iniciarPainel() {
-  if (painelIniciado) return;
-  painelIniciado = true;
+// Elementos alinhados com o HTML
+const adminLoginSection = document.getElementById("admin-login-section");
+const adminDashboard = document.getElementById("admin-dashboard");
+const btnLogout = document.getElementById("btn-logout");
+const formAdminLogin = document.getElementById("form-admin-login");
 
-  if (filtroData && !filtroData.value) {
-    filtroData.value = hojeLocal();
-  }
-  popularSelectBloqueio();
-  escutarAgendamentos();
+const statHoje = document.getElementById("stat-hoje");
+const statFaturamento = document.getElementById("stat-faturamento");
+const statClientes = document.getElementById("stat-clientes");
+
+const filtroData = document.getElementById("filtro-data");
+const btnLimparFiltro = document.getElementById("btn-limpar-filtro");
+const listaAgendamentosAdmin = document.getElementById("lista-agendamentos-admin");
+
+const bloquearHorarioSelect = document.getElementById("bloquear-horario-select");
+const bloquearMotivo = document.getElementById("bloquear-motivo");
+const btnBloquearHorario = document.getElementById("btn-bloquear-horario");
+
+let todosAgendamentos = [];
+let unsubscribeAdmin = null;
+
+function isEmailAdmin(email) {
+  return String(email || "").toLowerCase() === String(ADMIN_EMAIL || "").toLowerCase();
 }
 
-// ---------- Login / Logout ----------
-formLogin.addEventListener("submit", async (e) => {
+// ---------- Login Administrativo ----------
+formAdminLogin?.addEventListener("submit", async (e) => {
   e.preventDefault();
-  const senha = (inputSenha ? inputSenha.value : "").trim();
+  const senha = document.getElementById("admin-senha")?.value || "";
 
   if (!senha) {
-    alert("Digite a chave/palavra-passe administrativa.");
+    alert("Digite a chave de acesso.");
     return;
   }
 
   try {
     const cred = await signInWithEmailAndPassword(auth, ADMIN_EMAIL, senha);
-    if (cred.user.email?.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
+    if (!isEmailAdmin(cred.user.email)) {
       await signOut(auth);
-      alert("Esta conta não tem permissão de administrador.");
-      return;
+      alert("Este usuário não tem permissão administrativa.");
     }
-    if (inputSenha) inputSenha.value = "";
   } catch (err) {
-    console.error("Erro no login do admin:", err);
-    alert("Palavra-passe inválida ou falha na autenticação.");
+    console.error("Erro no login admin:", err);
+    alert(`Falha ao entrar (${err.code || "erro"}). Confira a senha de ${ADMIN_EMAIL}.`);
   }
 });
 
-btnLogout.addEventListener("click", async () => {
+btnLogout?.addEventListener("click", async () => {
   await signOut(auth);
 });
 
-// ---------- Estatísticas ----------
-function atualizarEstatisticas(itens) {
-  const hoje = hojeLocal();
-  const dataRef = (filtroData && filtroData.value) || hoje;
-  const mesRef = dataRef.slice(0, 7); // "YYYY-MM"
+// ---------- Bloqueio de Horários ----------
+function atualizarOpcoesBloqueio() {
+  if (!bloquearHorarioSelect) return;
+  const dataReferencia = filtroData?.value || hojeLocal();
+  const slots = horariosDoDia(dataReferencia);
 
-  const agendamentosAtivosHoje = itens.filter(
-    (item) =>
-      item.status !== "bloqueado" &&
-      item.status !== "cancelado" &&
-      item.data === hoje
-  ).length;
+  if (!slots.length) {
+    bloquearHorarioSelect.innerHTML = `<option value="">Dia de folga (sem horários)</option>`;
+    return;
+  }
 
-  const concluidosMes = itens.filter(
-    (item) =>
-      item.status === "concluido" &&
-      String(item.data || "").startsWith(mesRef)
-  );
-
-  const faturamentoMes = concluidosMes.reduce(
-    (acc, item) => acc + Number(item.preco || 0),
-    0
-  );
-
-  const clientesUnicos = new Set(
-    itens
-      .filter((item) => item.status !== "bloqueado" && item.status !== "cancelado")
-      .map((item) => item.clienteUid || item.clienteTelefone || item.clienteNome)
-      .filter(Boolean)
-  ).size;
-
-  if (statHoje) statHoje.textContent = String(agendamentosAtivosHoje);
-  if (statFaturamento) statFaturamento.textContent = formatarMoeda(faturamentoMes);
-  if (statClientes) statClientes.textContent = String(clientesUnicos);
+  bloquearHorarioSelect.innerHTML = slots
+    .map((h) => `<option value="${h}">${h}</option>`)
+    .join("");
 }
 
-// ---------- Lista de Agendamentos e Bloqueios ----------
-function renderizarLista() {
-  const dataFiltro = filtroData ? filtroData.value : "";
+btnBloquearHorario?.addEventListener("click", async () => {
+  const data = filtroData?.value || hojeLocal();
+  const horario = bloquearHorarioSelect?.value || "";
+  const motivo = bloquearMotivo?.value.trim() || "Bloqueado pelo barbeiro";
 
-  const filtrados = todosItens
-    .filter((item) => !dataFiltro || item.data === dataFiltro)
+  if (!horario) {
+    alert("Escolha um dia de atendimento e um horário válido para bloquear.");
+    return;
+  }
+
+  const jaOcupado = todosAgendamentos.some(
+    (item) => item.data === data && item.horario === horario && item.status !== "cancelado"
+  );
+
+  if (jaOcupado) {
+    alert("Já existe um agendamento ou bloqueio neste horário.");
+    return;
+  }
+
+  try {
+    await addDoc(collection(db, "agendamentos"), {
+      clienteNome: motivo,
+      clienteEmail: ADMIN_EMAIL,
+      clienteTelefone: "",
+      servicoId: "bloqueio",
+      servicoNome: "Horário Bloqueado",
+      preco: 0,
+      valorExibicao: "Bloqueado",
+      data,
+      horario,
+      status: "bloqueado",
+      criadoEm: serverTimestamp(),
+    });
+    if (bloquearMotivo) bloquearMotivo.value = "";
+    alert(`Horário ${horario} de ${formatarData(data)} bloqueado!`);
+  } catch (err) {
+    console.error("Erro ao bloquear horário:", err);
+    alert("Não foi possível bloquear o horário.");
+  }
+});
+
+// ---------- Renderização e Estatísticas ----------
+function calcularPrecoItem(item) {
+  if (typeof item.preco === "number") return item.preco;
+  const texto = `${item.servicoId || ""} ${item.servicoNome || ""}`.toLowerCase();
+  if (texto.includes("navalhado")) return 35;
+  if (texto.includes("social")) return 30;
+  const encontrado = SERVICOS.find((s) => s.id === item.servicoId);
+  return encontrado ? Number(encontrado.preco) : 0;
+}
+
+function renderizarPainel() {
+  const hoje = hojeLocal();
+  const dataFiltro = filtroData?.value || "";
+
+  const validos = todosAgendamentos.filter((i) => i.status !== "bloqueado");
+  const qtdHoje = validos.filter(
+    (i) => i.data === hoje && i.status !== "cancelado"
+  ).length;
+
+  const faturamento = validos
+    .filter((i) => i.status === "concluido" || i.status === "confirmado")
+    .reduce((soma, item) => soma + calcularPrecoItem(item), 0);
+
+  const clientesUnicos = new Set(
+    validos
+      .filter((i) => i.status !== "cancelado")
+      .map((i) => i.clienteUid || i.clienteEmail || i.clienteNome)
+      .filter(Boolean)
+  );
+
+  if (statHoje) statHoje.textContent = String(qtdHoje);
+  if (statFaturamento) statFaturamento.textContent = formatarMoeda(faturamento);
+  if (statClientes) statClientes.textContent = String(clientesUnicos.size);
+
+  const filtrados = todosAgendamentos
+    .filter((item) => (!dataFiltro ? true : item.data === dataFiltro))
     .sort((a, b) =>
       `${a.data || ""} ${a.horario || ""}`.localeCompare(`${b.data || ""} ${b.horario || ""}`)
     );
 
+  if (!listaAgendamentosAdmin) return;
+
   if (!filtrados.length) {
-    lista.innerHTML = `<p class="text-muted">Nenhum registo encontrado para o filtro selecionado.</p>`;
+    listaAgendamentosAdmin.innerHTML = `<p class="text-muted">Nenhum agendamento encontrado.</p>`;
     return;
   }
 
-  lista.innerHTML = filtrados
+  listaAgendamentosAdmin.innerHTML = filtrados
     .map((item) => {
-      const dataTxt = dataFiltro ? "" : `${esc(formatarData(item.data || ""))} · `;
-      const status = item.status || "confirmado";
-
-      if (status === "bloqueado") {
-        return `
-          <div class="booking-item">
-            <div>
-              <strong style="font-size: 1.05rem; color: var(--text-muted);">${dataTxt}${esc(item.horario || "")}</strong> —
-              <strong>Horário Bloqueado</strong><br />
-              <span style="color: var(--text-muted); font-size: 0.9rem;">
-                ${item.motivo ? `Motivo: ${esc(item.motivo)}` : "Bloqueio manual do barbeiro"}
-              </span>
-            </div>
-            <div style="display: flex; align-items: center; gap: 0.5rem;">
-              <span class="badge badge-bloqueado">bloqueado</span>
-              <button class="btn btn-outline" style="padding: 0.4rem 0.7rem; font-size: 0.85rem;" data-acao="desbloquear" data-id="${esc(item.id)}">
-                Liberar
-              </button>
-            </div>
-          </div>
-        `;
-      }
-
-      const foneLimpo = String(item.clienteTelefone || "").replace(/\D/g, "");
-      const zapUrl = foneLimpo
-        ? `https://wa.me/${foneLimpo.startsWith("55") ? foneLimpo : `55${foneLimpo}`}`
-        : "";
+      const preco = calcularPrecoItem(item);
+      const precoTexto =
+        item.status === "bloqueado" ? "Bloqueado" : formatarMoeda(preco);
 
       return `
         <div class="booking-item">
           <div>
-            <strong style="font-size: 1.1rem; color: var(--gold);">${dataTxt}${esc(item.horario || "")}</strong> —
-            <strong>${esc(item.clienteNome || "Cliente")}</strong><br />
-            <span style="color: var(--text-muted); font-size: 0.9rem;">
-              ${esc(item.servicoNome || item.servicoId || "Serviço")} (${formatarMoeda(item.preco)})
-              ${item.clienteTelefone ? ` | Tel: ${esc(item.clienteTelefone)}` : ""}
-            </span>
+            <strong style="color: var(--gold);">${esc(formatarData(item.data || ""))} às ${esc(item.horario || "")}</strong> — <span>${esc(item.clienteNome || "Cliente")}</span><br />
+            <span>${esc(item.servicoNome || "Serviço")} (${esc(precoTexto)})</span>
+            ${item.clienteTelefone ? `<br /><small class="text-muted">Tel: ${esc(item.clienteTelefone)}</small>` : ""}
           </div>
-          <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
-            <span class="badge badge-${esc(status)}">${esc(status)}</span>
+          <div style="display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap;">
+            <span class="badge badge-${esc(item.status || "confirmado")}">${esc(item.status || "confirmado")}</span>
             ${
-              status === "confirmado"
-                ? `
-              ${
-                zapUrl
-                  ? `<a href="${zapUrl}" target="_blank" rel="noopener" class="btn btn-outline" style="padding: 0.4rem 0.7rem; font-size: 0.85rem;">WhatsApp</a>`
-                  : ""
-              }
-              <button class="btn btn-success" data-acao="concluir" data-id="${esc(item.id)}">Concluir</button>
-              <button class="btn btn-danger" data-acao="cancelar" data-id="${esc(item.id)}">Cancelar</button>
-            `
+              item.status === "confirmado"
+                ? `<button class="btn btn-gold" data-acao="concluir" data-id="${esc(item.id)}">Concluir</button>
+                   <button class="btn btn-danger" data-acao="cancelar" data-id="${esc(item.id)}">Cancelar</button>`
                 : ""
             }
+            <button class="btn btn-outline" data-acao="excluir" data-id="${esc(item.id)}">Excluir</button>
           </div>
         </div>
       `;
     })
     .join("");
+
+  listaAgendamentosAdmin.querySelectorAll("[data-acao]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const { acao, id } = btn.dataset;
+      try {
+        if (acao === "concluir") {
+          await updateDoc(doc(db, "agendamentos", id), { status: "concluido" });
+        } else if (acao === "cancelar") {
+          await updateDoc(doc(db, "agendamentos", id), { status: "cancelado" });
+        } else if (acao === "excluir") {
+          if (!confirm("Remover este registro permanentemente?")) return;
+          await deleteDoc(doc(db, "agendamentos", id));
+        }
+      } catch (err) {
+        console.error("Erro ao atualizar agendamento:", err);
+        alert("Erro ao executar ação no Firestore.");
+      }
+    });
+  });
 }
 
-function escutarAgendamentos() {
-  if (unsubscribeAgendamentos) {
-    unsubscribeAgendamentos();
-    unsubscribeAgendamentos = null;
-  }
-
-  unsubscribeAgendamentos = onSnapshot(
-    collection(db, "agendamentos"),
-    (snapshot) => {
-      todosItens = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
-      atualizarEstatisticas(todosItens);
-      renderizarLista();
-    },
-    (err) => {
-      console.error("Erro ao ouvir agendamentos no admin:", err);
-      lista.innerHTML = `<p class="text-muted">Erro ao carregar agendamentos do Firestore.</p>`;
-    }
-  );
-}
-
-// ---------- Ações (concluir / cancelar / liberar bloqueio) ----------
-lista.addEventListener("click", async (e) => {
-  const btn = e.target.closest("[data-acao]");
-  if (!btn) return;
-
-  const { acao, id } = btn.dataset;
-  if (!id) return;
-
-  try {
-    if (acao === "concluir") {
-      await updateDoc(doc(db, "agendamentos", id), {
-        status: "concluido",
-        concluidoEm: serverTimestamp(),
-      });
-    } else if (acao === "cancelar") {
-      if (!confirm("Cancelar este agendamento?")) return;
-      await updateDoc(doc(db, "agendamentos", id), {
-        status: "cancelado",
-        canceladoEm: serverTimestamp(),
-      });
-    } else if (acao === "desbloquear") {
-      await updateDoc(doc(db, "agendamentos", id), {
-        status: "cancelado",
-        desbloqueadoEm: serverTimestamp(),
-      });
-    }
-  } catch (err) {
-    console.error("Erro ao atualizar registo:", err);
-    alert("Não foi possível atualizar o status no Firestore.");
-  }
+filtroData?.addEventListener("change", () => {
+  atualizarOpcoesBloqueio();
+  renderizarPainel();
 });
 
-// ---------- Bloquear Horário ----------
-if (btnBloquear) {
-  btnBloquear.addEventListener("click", async () => {
-    const data = filtroData ? filtroData.value : "";
-    if (!data) {
-      alert("Escolha uma data no filtro antes de bloquear um horário.");
-      return;
-    }
-
-    const horario = bloquearSelect ? bloquearSelect.value : "";
-    const motivo = bloquearMotivo ? bloquearMotivo.value.trim() : "";
-
-    const jaOcupado = todosItens.some(
-      (item) => item.data === data && item.horario === horario && item.status !== "cancelado"
-    );
-    if (jaOcupado) {
-      alert("Já existe um agendamento ou bloqueio ativo nesse dia e horário.");
-      return;
-    }
-
-    try {
-      await addDoc(collection(db, "agendamentos"), {
-        data,
-        horario,
-        motivo,
-        clienteNome: "Bloqueio de Agenda",
-        servicoNome: "Bloqueado pelo barbeiro",
-        preco: 0,
-        status: "bloqueado",
-        criadoEm: serverTimestamp(),
-      });
-      if (bloquearMotivo) bloquearMotivo.value = "";
-      alert(`Horário ${horario} bloqueado para ${formatarData(data)}.`);
-    } catch (err) {
-      console.error("Erro ao bloquear horário:", err);
-      alert("Erro ao salvar bloqueio no Firestore.");
-    }
-  });
-}
-
-// ---------- Filtros ----------
-if (filtroData) {
-  filtroData.addEventListener("change", () => {
-    atualizarEstatisticas(todosItens);
-    renderizarLista();
-  });
-}
-
-if (btnLimpar) {
-  btnLimpar.addEventListener("click", () => {
-    if (filtroData) filtroData.value = "";
-    atualizarEstatisticas(todosItens);
-    renderizarLista();
-  });
-}
+btnLimparFiltro?.addEventListener("click", () => {
+  if (filtroData) filtroData.value = "";
+  atualizarOpcoesBloqueio();
+  renderizarPainel();
+});
 
 // ---------- Sessão do Administrador ----------
 onAuthStateChanged(auth, async (user) => {
-  if (user && user.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
-    mostrarPainel(true);
-    iniciarPainel();
+  if (user && isEmailAdmin(user.email)) {
+    adminLoginSection?.classList.add("hidden");
+    adminDashboard?.classList.remove("hidden");
+    btnLogout?.classList.remove("hidden");
+
+    atualizarOpcoesBloqueio();
+
+    if (unsubscribeAdmin) unsubscribeAdmin();
+    unsubscribeAdmin = onSnapshot(
+      collection(db, "agendamentos"),
+      (snapshot) => {
+        todosAgendamentos = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+        renderizarPainel();
+      },
+      (err) => {
+        console.error("Erro ao escutar agendamentos no admin:", err);
+        if (listaAgendamentosAdmin) {
+          listaAgendamentosAdmin.innerHTML = `<p class="text-muted">Erro ao carregar agendamentos do Firestore (${err.code || "permissão"}).</p>`;
+        }
+      }
+    );
   } else {
-    if (user) {
+    if (user && !isEmailAdmin(user.email)) {
       await signOut(auth);
-      alert("Apenas o e-mail administrativo tem acesso a este painel.");
     }
-    painelIniciado = false;
-    if (unsubscribeAgendamentos) {
-      unsubscribeAgendamentos();
-      unsubscribeAgendamentos = null;
+    if (unsubscribeAdmin) {
+      unsubscribeAdmin();
+      unsubscribeAdmin = null;
     }
-    mostrarPainel(false);
+    adminLoginSection?.classList.remove("hidden");
+    adminDashboard?.classList.add("hidden");
+    btnLogout?.classList.add("hidden");
   }
 });
