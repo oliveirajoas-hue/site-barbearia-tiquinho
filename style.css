@@ -89,15 +89,14 @@ h1, h2, h3 {
     height: 56px;
     width: auto;
     border-radius: 50%;
-    /* Cria uma sombra em camadas para simular profundidade 3D */
-    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.3)) 
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.3))
             drop-shadow(0 1px 3px rgba(0, 0, 0, 0.2));
     transition: transform 0.3s ease, filter 0.3s ease;
 }
 
 .logo img:hover {
     transform: translateY(-3px);
-    filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.4)) 
+    filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.4))
             drop-shadow(0 3px 6px rgba(0, 0, 0, 0.3));
 }
 
@@ -138,6 +137,8 @@ h1, h2, h3 {
     font-size: 26px;
     cursor: pointer;
     padding: 8px;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
 }
 
 /* ===== HERO ===== */
@@ -179,7 +180,7 @@ h1, h2, h3 {
     align-items: center;
     width: fit-content;
     max-width: 100%;
-    margin: 0;                  /* use "0 auto" para centralizar o bloco */
+    margin: 0;
     font-size: 1rem;
     font-weight: 700;
     line-height: 1;
@@ -188,7 +189,6 @@ h1, h2, h3 {
     will-change: transform, filter;
 }
 
-/* TB */
 .hero .hero-titulo-logo .hero-monograma {
     display: block;
     font-family: 'Cinzel', Georgia, serif;
@@ -203,14 +203,12 @@ h1, h2, h3 {
     filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.7));
 }
 
-/* B menor que o T, alinhado pela base (igual à logo) */
 .hero .hero-titulo-logo .hero-monograma .hero-monograma-b {
-    font-size: 0.82em;      /* diminua para 0.75em se quiser ainda menor */
+    font-size: 0.82em;
     letter-spacing: 0;
-    margin-left: -0.22em;   /* cola o B no T (mais negativo = mais sobreposto) */
+    margin-left: -0.22em;
 }
 
-/* TIQUINHO */
 .hero .hero-titulo-logo .hero-marca-principal {
     display: block;
     font-family: 'Cinzel', Georgia, serif;
@@ -224,12 +222,11 @@ h1, h2, h3 {
     filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.7));
 }
 
-/* ---- BARBER ---- */
 .hero .hero-titulo-logo .hero-marca-sub {
     display: flex;
     align-items: center;
     justify-content: center;
-    align-self: stretch;        /* mesma largura do TIQUINHO */
+    align-self: stretch;
     gap: clamp(0.6rem, 2vw, 1.2rem);
     margin-top: 0.5em;
     font-family: 'Montserrat', var(--fonte-texto);
@@ -268,12 +265,8 @@ h1, h2, h3 {
 }
 
 @keyframes flutuarSubtituloHero {
-    0%, 100% {
-        transform: translateY(0px);
-    }
-    50% {
-        transform: translateY(-5px);
-    }
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-5px); }
 }
 
 .hero-acoes {
@@ -407,9 +400,7 @@ section h2 {
     transition: transform 0.3s ease;
 }
 
-.service-box:hover {
-    transform: translateY(-4px);
-}
+.service-box:hover { transform: translateY(-4px); }
 
 .service-box i {
     font-size: 32px;
@@ -481,7 +472,6 @@ section h2 {
 }
 
 .preco-busca input { padding-left: 44px; }
-
 .preco-busca input::placeholder { color: rgba(255, 251, 244, 0.55); }
 
 .preco-ordem {
@@ -791,9 +781,10 @@ footer {
         top: var(--altura-nav);
         left: 0;
         right: 0;
+        z-index: 1001;
         flex-direction: column;
         gap: 0;
-        background: rgba(10, 10, 12, 0.98);
+        background: #0a0a0c;
         padding: 10px 24px 24px;
         border-bottom: 1px solid var(--couro-claro);
     }
@@ -863,5 +854,5 @@ footer {
     .poste,
     .hero-titulo-logo,
     .hero-subtitulo-logo { animation: none; }
-    * { transition: none !important; }
+    *, *::before, *::after { transition: none !important; }
 }

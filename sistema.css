@@ -12,7 +12,7 @@
   --border: #2e2e36;
 }
 
-* {
+*, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -35,6 +35,8 @@ body {
   align-items: center;
   flex-wrap: wrap;
   gap: 1rem;
+  position: relative;
+  z-index: 1000;
 }
 
 .topbar h1 {
@@ -46,6 +48,7 @@ body {
 .topbar-actions {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 0.75rem;
 }
 
@@ -109,6 +112,8 @@ input:focus, select:focus {
   cursor: pointer;
   transition: 0.2s;
   text-decoration: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .btn-gold {
@@ -178,6 +183,7 @@ input:focus, select:focus {
   cursor: pointer;
   text-align: center;
   transition: 0.2s;
+  touch-action: manipulation;
 }
 
 .slot-btn:hover:not(:disabled) {
@@ -250,7 +256,7 @@ input:focus, select:focus {
 .hidden { display: none !important; }
 .text-center { text-align: center; }
 .mt-1 { margin-top: 1rem; }
-.tabs { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
+.tabs { display: flex; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap; }
 
 /* Destaque da hero: TB / TIQUINHO / ---- BARBER ---- */
 .hero-titulo-logo {
