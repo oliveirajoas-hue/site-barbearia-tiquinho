@@ -3,24 +3,41 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+    <link rel="shortcut icon" href="favicon.ico">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <meta name="theme-color" content="#0a0a0c">
     <title>Tiquinho Barber | Corte, barba e estilo</title>
     <meta name="description" content="Tiquinho Barber: cortes, barba e cuidados masculinos com hora marcada. Agende seu horário pelo site.">
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@700;800&family=Cinzel:wght@700;800;900&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@700;800&family=Cinzel:wght@700;800;900&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <!-- CSS principal -->
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
+
     <a class="skip" href="#servicos">Pular para o conteúdo</a>
 
+    <!-- CABEÇALHO -->
     <header class="topo" id="topo">
         <nav class="navbar" aria-label="Menu principal">
+
             <a href="#inicio" class="logo" aria-label="Tiquinho Barber, início">
                 <img src="imagens/WhatsApp Image 2026-11-05 at 21.35.58.jpeg" alt="Logo Tiquinho Barber">
             </a>
 
-            <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+            <button type="button" class="menu-toggle"
+                aria-expanded="false"
+                aria-controls="menu"
+                aria-label="Abrir menu">
                 <i class="fas fa-bars" aria-hidden="true"></i>
             </button>
 
@@ -32,71 +49,134 @@
                 <li><a href="#contato">Contato</a></li>
                 <li><a href="agendar.html" class="nav-cta">Agendar</a></li>
             </ul>
+
         </nav>
     </header>
 
     <main>
+
+        <!-- INÍCIO -->
         <section class="hero" id="inicio">
+
             <div class="hero-texto">
+
                 <h1 class="hero-titulo-logo">
                     <span class="hero-monograma">T<span class="hero-monograma-b">B</span></span>
                     <span class="hero-marca-principal">TIQUINHO</span>
                     <span class="hero-marca-sub">BARBER</span>
                 </h1>
-                <p class="hero-subtitulo-logo">Seu tempo é valioso e seu visual também.
-                Garanta seu horário.
+
+                <p class="hero-subtitulo-logo">
+                    Seu tempo é valioso e seu visual também.
+                    Garanta seu horário.
                 </p>
+
                 <div class="hero-acoes">
                     <a href="agendar.html" class="btn">Agendar horário</a>
                     <a href="#servicos" class="btn btn-ghost">Ver serviços</a>
                 </div>
+
             </div>
+
             <div class="poste" aria-hidden="true"></div>
+
         </section>
 
+        <!-- SOBRE -->
         <section class="sobre" id="sobre">
+
             <figure class="sobre-foto">
-                <img src="imagens/WhatsApp Image 2026-11-09 at 10.54.57.jpeg" alt="Cliente com corte degradê e barba modelada na Tiquinho Barber" loading="lazy">
+                <img src="imagens/WhatsApp Image 2026-11-09 at 10.54.57.jpeg"
+                    alt="Cliente com corte degradê e barba modelada na Tiquinho Barber"
+                    loading="lazy">
             </figure>
+
             <div class="sobre-texto">
                 <h2>O seu visual merece respeito e tradição.</h2>
-                <p>No Tiquinho Barber, cada atendimento é feito com calma e precisão. Faça seu agendamento e garanta seu horário.</p>
+                <p>
+                    No Tiquinho Barber, cada atendimento é feito com calma e precisão.
+                    Faça seu agendamento e garanta seu horário.
+                </p>
             </div>
+
         </section>
 
+        <!-- SERVIÇOS -->
         <section class="services" id="servicos">
+
             <h2>Nossos serviços</h2>
+
             <div class="services-container">
+
                 <article class="service-box">
                     <i class="fa-solid fa-scissors" aria-hidden="true"></i>
                     <h3>Corte de cabelo</h3>
                     <p>Americano, degradê, social, navalhado ou clássico, com acabamento na máquina e na tesoura.</p>
                 </article>
+
                 <article class="service-box">
                     <i class="fa-solid fa-user" aria-hidden="true"></i>
                     <h3>Barba</h3>
                     <p>Modelagem e navalha, para um contorno limpo e uma pele tranquila.</p>
                 </article>
+
                 <article class="service-box">
                     <i class="fa-solid fa-star" aria-hidden="true"></i>
                     <h3>Corte + barba</h3>
                     <p>O combo completo em um só horário, para sair pronto de uma vez.</p>
                 </article>
+
                 <article class="service-box">
                     <i class="fa-solid fa-droplet" aria-hidden="true"></i>
                     <h3>Sobrancelha e pigmentação</h3>
                     <p>Acabamento fino e correção de falhas na barba ou no cabelo.</p>
                 </article>
+
+            </div>
+
+            <!-- TABELA DE PREÇOS -->
+            <div class="comodidades" id="comodidades">
+                <h3>Comodidades</h3>
+                <p class="comodidades-dica">Clique no item para obter informações</p>
+                <ul class="comodidades-lista">
+                    <li>
+                        <button type="button" class="comodidade" aria-label="Wi-Fi" aria-expanded="false" aria-controls="comodidade-info" data-info="Temos Wi-Fi disponível para os clientes.">
+                            <i class="fa-solid fa-wifi" aria-hidden="true"></i>
+                        </button>
+                    </li>
+                    <li>
+                        <button type="button" class="comodidade" aria-label="TV" aria-expanded="false" aria-controls="comodidade-info" data-info="Temos TV no ambiente da barbearia.">
+                            <i class="fa-solid fa-tv" aria-hidden="true"></i>
+                        </button>
+                    </li>
+                    <li>
+                        <button type="button" class="comodidade" aria-label="Assentos" aria-expanded="false" aria-controls="comodidade-info" data-info="Temos assentos para quem aguarda o atendimento.">
+                            <i class="fa-solid fa-couch" aria-hidden="true"></i>
+                        </button>
+                    </li>
+                    <li>
+                        <button type="button" class="comodidade" aria-label="Ar-condicionado" aria-expanded="false" aria-controls="comodidade-info" data-info="O ambiente conta com ar-condicionado.">
+                            <i class="fa-solid fa-snowflake" aria-hidden="true"></i>
+                        </button>
+                    </li>
+                </ul>
+                <p class="comodidade-info" id="comodidade-info" role="status" hidden></p>
             </div>
 
             <div class="preco" id="tabela-servicos">
+
                 <h3>Serviços</h3>
+
                 <div class="preco-controles">
+
                     <div class="preco-busca">
                         <label for="busca-servico" class="sr-only">Buscar serviço</label>
                         <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-                        <input type="search" id="busca-servico" placeholder="Buscar serviço" autocomplete="off">
+                        <input type="search" id="busca-servico"
+                            placeholder="Buscar serviço"
+                            autocomplete="off">
                     </div>
+
                     <div class="preco-ordem">
                         <label for="ordem-servico">Ordenar por</label>
                         <select id="ordem-servico">
@@ -106,130 +186,134 @@
                             <option value="nome">Nome (A a Z)</option>
                         </select>
                     </div>
+
                 </div>
 
                 <ul class="preco-lista" id="lista-servicos">
+
                     <li class="preco-item" data-ordem="0" data-preco="50" data-nome="Corte navalhado + barba">
                         <span class="preco-nome">Corte navalhado + barba</span>
-                        <span class="preco-tempo"><i class="fa-regular fa-clock" aria-hidden="true"></i> 60 min</span>
+                        <span class="preco-tempo"><i class="fa-regular fa-clock"></i> 60 min</span>
                         <span class="preco-valor">R$ 50,00</span>
-                        <a class="btn btn-agendar" href="agendar.html?servico=Corte%20navalhado%20%2B%20barba" aria-label="Agendar Corte navalhado + barba">Agendar</a>
+                        <a class="btn btn-agendar" href="agendar.html?servico=Corte%20navalhado%20%2B%20barba">Agendar</a>
                     </li>
 
                     <li class="preco-item" data-ordem="1" data-preco="50" data-nome="Corte navalhado + barba + sobrancelha">
                         <span class="preco-nome">Corte navalhado + barba + sobrancelha</span>
-                        <span class="preco-tempo"><i class="fa-regular fa-clock" aria-hidden="true"></i> 60 min</span>
+                        <span class="preco-tempo"><i class="fa-regular fa-clock"></i> 60 min</span>
                         <span class="preco-valor">R$ 50,00</span>
-                        <a class="btn btn-agendar" href="agendar.html?servico=Corte%20navalhado%20%2B%20barba%20%2B%20sobrancelha" aria-label="Agendar Corte navalhado + barba + sobrancelha">Agendar</a>
+                        <a class="btn btn-agendar" href="agendar.html?servico=Corte%20navalhado%20%2B%20barba%20%2B%20sobrancelha">Agendar</a>
                     </li>
 
                     <li class="preco-item" data-ordem="2" data-preco="45" data-nome="Corte social + barba">
                         <span class="preco-nome">Corte social + barba</span>
-                        <span class="preco-tempo"><i class="fa-regular fa-clock" aria-hidden="true"></i> 60 min</span>
+                        <span class="preco-tempo"><i class="fa-regular fa-clock"></i> 60 min</span>
                         <span class="preco-valor">R$ 45,00</span>
-                        <a class="btn btn-agendar" href="agendar.html?servico=Corte%20social%20%2B%20barba" aria-label="Agendar Corte social + barba">Agendar</a>
+                        <a class="btn btn-agendar" href="agendar.html?servico=Corte%20social%20%2B%20barba">Agendar</a>
                     </li>
 
                     <li class="preco-item" data-ordem="3" data-preco="45" data-nome="Corte social + barba + sobrancelha">
                         <span class="preco-nome">Corte social + barba + sobrancelha</span>
-                        <span class="preco-tempo"><i class="fa-regular fa-clock" aria-hidden="true"></i> 60 min</span>
+                        <span class="preco-tempo"><i class="fa-regular fa-clock"></i> 60 min</span>
                         <span class="preco-valor">R$ 45,00</span>
-                        <a class="btn btn-agendar" href="agendar.html?servico=Corte%20social%20%2B%20barba%20%2B%20sobrancelha" aria-label="Agendar Corte social + barba + sobrancelha">Agendar</a>
+                        <a class="btn btn-agendar" href="agendar.html?servico=Corte%20social%20%2B%20barba%20%2B%20sobrancelha">Agendar</a>
                     </li>
 
                     <li class="preco-item" data-ordem="4" data-preco="35" data-nome="Corte navalhado">
                         <span class="preco-nome">Corte navalhado</span>
-                        <span class="preco-tempo"><i class="fa-regular fa-clock" aria-hidden="true"></i> 60 min</span>
+                        <span class="preco-tempo"><i class="fa-regular fa-clock"></i> 60 min</span>
                         <span class="preco-valor">R$ 35,00</span>
-                        <a class="btn btn-agendar" href="agendar.html?servico=Corte%20navalhado" aria-label="Agendar Corte navalhado">Agendar</a>
+                        <a class="btn btn-agendar" href="agendar.html?servico=Corte%20navalhado">Agendar</a>
                     </li>
 
                     <li class="preco-item" data-ordem="5" data-preco="35" data-nome="Corte navalhado + sobrancelha">
                         <span class="preco-nome">Corte navalhado + sobrancelha</span>
-                        <span class="preco-tempo"><i class="fa-regular fa-clock" aria-hidden="true"></i> 60 min</span>
+                        <span class="preco-tempo"><i class="fa-regular fa-clock"></i> 60 min</span>
                         <span class="preco-valor">R$ 35,00</span>
-                        <a class="btn btn-agendar" href="agendar.html?servico=Corte%20navalhado%20%2B%20sobrancelha" aria-label="Agendar Corte navalhado + sobrancelha">Agendar</a>
+                        <a class="btn btn-agendar" href="agendar.html?servico=Corte%20navalhado%20%2B%20sobrancelha">Agendar</a>
                     </li>
 
                     <li class="preco-item" data-ordem="6" data-preco="30" data-nome="Pigmentação">
                         <span class="preco-nome">Pigmentação</span>
-                        <span class="preco-tempo"><i class="fa-regular fa-clock" aria-hidden="true"></i> 60 min</span>
+                        <span class="preco-tempo"><i class="fa-regular fa-clock"></i> 60 min</span>
                         <span class="preco-valor">R$ 30,00</span>
-                        <a class="btn btn-agendar" href="agendar.html?servico=Pigmenta%C3%A7%C3%A3o" aria-label="Agendar Pigmentação">Agendar</a>
+                        <a class="btn btn-agendar" href="agendar.html?servico=Pigmenta%C3%A7%C3%A3o">Agendar</a>
                     </li>
 
                     <li class="preco-item" data-ordem="7" data-preco="30" data-nome="Corte social">
                         <span class="preco-nome">Corte social</span>
-                        <span class="preco-tempo"><i class="fa-regular fa-clock" aria-hidden="true"></i> 60 min</span>
+                        <span class="preco-tempo"><i class="fa-regular fa-clock"></i> 60 min</span>
                         <span class="preco-valor">R$ 30,00</span>
-                        <a class="btn btn-agendar" href="agendar.html?servico=Corte%20social" aria-label="Agendar Corte social">Agendar</a>
+                        <a class="btn btn-agendar" href="agendar.html?servico=Corte%20social">Agendar</a>
                     </li>
 
                     <li class="preco-item" data-ordem="8" data-preco="30" data-nome="Corte social + sobrancelha">
                         <span class="preco-nome">Corte social + sobrancelha</span>
-                        <span class="preco-tempo"><i class="fa-regular fa-clock" aria-hidden="true"></i> 60 min</span>
+                        <span class="preco-tempo"><i class="fa-regular fa-clock"></i> 60 min</span>
                         <span class="preco-valor">R$ 30,00</span>
-                        <a class="btn btn-agendar" href="agendar.html?servico=Corte%20social%20%2B%20sobrancelha" aria-label="Agendar Corte social + sobrancelha">Agendar</a>
+                        <a class="btn btn-agendar" href="agendar.html?servico=Corte%20social%20%2B%20sobrancelha">Agendar</a>
                     </li>
 
                     <li class="preco-item" data-ordem="9" data-preco="20" data-nome="Pezinho + barba">
                         <span class="preco-nome">Pezinho + barba</span>
-                        <span class="preco-tempo"><i class="fa-regular fa-clock" aria-hidden="true"></i> 60 min</span>
+                        <span class="preco-tempo"><i class="fa-regular fa-clock"></i> 60 min</span>
                         <span class="preco-valor">R$ 20,00</span>
-                        <a class="btn btn-agendar" href="agendar.html?servico=Pezinho%20%2B%20barba" aria-label="Agendar Pezinho + barba">Agendar</a>
+                        <a class="btn btn-agendar" href="agendar.html?servico=Pezinho%20%2B%20barba">Agendar</a>
                     </li>
 
                     <li class="preco-item" data-ordem="10" data-preco="15" data-nome="Barba">
                         <span class="preco-nome">Barba</span>
-                        <span class="preco-tempo"><i class="fa-regular fa-clock" aria-hidden="true"></i> 60 min</span>
+                        <span class="preco-tempo"><i class="fa-regular fa-clock"></i> 60 min</span>
                         <span class="preco-valor">R$ 15,00</span>
-                        <a class="btn btn-agendar" href="agendar.html?servico=Barba" aria-label="Agendar Barba">Agendar</a>
+                        <a class="btn btn-agendar" href="agendar.html?servico=Barba">Agendar</a>
                     </li>
 
                     <li class="preco-item" data-ordem="11" data-preco="5" data-nome="Pezinho">
                         <span class="preco-nome">Pezinho</span>
-                        <span class="preco-tempo"><i class="fa-regular fa-clock" aria-hidden="true"></i> 60 min</span>
+                        <span class="preco-tempo"><i class="fa-regular fa-clock"></i> 60 min</span>
                         <span class="preco-valor">R$ 5,00</span>
-                        <a class="btn btn-agendar" href="agendar.html?servico=Pezinho" aria-label="Agendar Pezinho">Agendar</a>
+                        <a class="btn btn-agendar" href="agendar.html?servico=Pezinho">Agendar</a>
                     </li>
 
                     <li class="preco-item" data-ordem="12" data-preco="5" data-nome="Sobrancelhas">
                         <span class="preco-nome">Sobrancelhas</span>
-                        <span class="preco-tempo"><i class="fa-regular fa-clock" aria-hidden="true"></i> 60 min</span>
+                        <span class="preco-tempo"><i class="fa-regular fa-clock"></i> 60 min</span>
                         <span class="preco-valor">R$ 5,00</span>
-                        <a class="btn btn-agendar" href="agendar.html?servico=Sobrancelhas" aria-label="Agendar Sobrancelhas">Agendar</a>
+                        <a class="btn btn-agendar" href="agendar.html?servico=Sobrancelhas">Agendar</a>
                     </li>
+
                 </ul>
-                <p class="preco-vazio" id="servicos-vazio" role="status" hidden>Nenhum serviço encontrado. Tente buscar por outro nome.</p>
+
+                <p class="preco-vazio" id="servicos-vazio" role="status" hidden>
+                    Nenhum serviço encontrado. Tente buscar por outro nome.
+                </p>
+
             </div>
         </section>
 
+        <!-- FORMAS DE PAGAMENTO -->
         <section class="pagamento" id="pagamento">
+
             <h2>Formas de pagamento</h2>
+
             <ul class="pagamento-lista">
-                <li>
-                    <i class="fa-solid fa-money-bill-wave" aria-hidden="true"></i>
-                    <span>Espécie</span>
-                </li>
-                <li>
-                    <i class="fa-solid fa-credit-card" aria-hidden="true"></i>
-                    <span>Débito</span>
-                </li>
-                <li>
-                    <i class="fa-regular fa-credit-card" aria-hidden="true"></i>
-                    <span>Crédito</span>
-                </li>
-                <li>
-                    <i class="fa-brands fa-pix" aria-hidden="true"></i>
-                    <span>Pix</span>
-                </li>
+                <li><i class="fa-solid fa-money-bill-wave"></i><span>Espécie</span></li>
+                <li><i class="fa-solid fa-credit-card"></i><span>Débito</span></li>
+                <li><i class="fa-regular fa-credit-card"></i><span>Crédito</span></li>
+                <li><i class="fa-brands fa-pix"></i><span>Pix</span></li>
             </ul>
+
         </section>
 
+        <!-- HORÁRIOS -->
         <section class="horarios" id="horarios">
+
             <h2 id="horarios-titulo">Horário de atendimento</h2>
+
             <div class="horarios-tabela">
+
                 <table aria-labelledby="horarios-titulo">
+
                     <thead>
                         <tr>
                             <th scope="col">Dia</th>
@@ -238,54 +322,67 @@
                             <th scope="col">Situação</th>
                         </tr>
                     </thead>
+
                     <tbody>
+
                         <tr data-dia="1">
                             <th scope="row">Segunda-Feira</th>
                             <td colspan="2" class="sem-horario">Sem atendimento</td>
                             <td><span class="status status-fechado">Fechado</span></td>
                         </tr>
+
                         <tr data-dia="2">
                             <th scope="row">Terça-Feira</th>
                             <td colspan="2" class="sem-horario">Sem atendimento</td>
                             <td><span class="status status-fechado">Fechado</span></td>
                         </tr>
+
                         <tr data-dia="3">
                             <th scope="row">Quarta-Feira</th>
                             <td>08:00 - 11:00</td>
                             <td>14:00 - 21:00</td>
                             <td><span class="status status-aberto">Aberto</span></td>
                         </tr>
+
                         <tr data-dia="4">
                             <th scope="row">Quinta-Feira</th>
                             <td>08:00 - 11:00</td>
                             <td>14:00 - 21:00</td>
                             <td><span class="status status-aberto">Aberto</span></td>
                         </tr>
+
                         <tr data-dia="5">
                             <th scope="row">Sexta-Feira</th>
                             <td>08:00 - 11:00</td>
                             <td>14:00 - 21:00</td>
                             <td><span class="status status-aberto">Aberto</span></td>
                         </tr>
+
                         <tr data-dia="6">
                             <th scope="row">Sábado</th>
                             <td>07:00 - 11:00</td>
                             <td>14:00 - 22:00</td>
                             <td><span class="status status-aberto">Aberto</span></td>
                         </tr>
+
                         <tr data-dia="0">
                             <th scope="row">Domingo</th>
                             <td>07:00 - 12:00</td>
                             <td></td>
                             <td><span class="status status-aberto">Aberto</span></td>
                         </tr>
+
                     </tbody>
                 </table>
+
             </div>
         </section>
 
+        <!-- GALERIA -->
         <section class="galeria" id="galeria">
+
             <h2>Serviços</h2>
+
             <div class="galeria-grid">
                 <figure><img src="imagens/Screenshot_2026-10-31-18-59-19-868_com.instagram.android-edit.jpg" alt="Corte degradê feito na Tiquinho Barber" loading="lazy"></figure>
                 <figure><img src="imagens/WhatsApp Image 2026-11-09 at 10.50.26.jpeg" alt="Barba modelada com navalha" loading="lazy"></figure>
@@ -294,32 +391,57 @@
                 <figure><img src="imagens/WhatsApp Image 2026-11-09 at 10.57.37.jpeg" alt="Detalhe de risco na lateral" loading="lazy"></figure>
                 <figure><img src="imagens/WhatsApp Image 2026-11-09 at 11.15.20.jpeg" alt="Ambiente da barbearia" loading="lazy"></figure>
             </div>
+
         </section>
 
+        <!-- LOCALIZAÇÃO -->
         <section class="mapa" id="localizacao">
+
             <h2>Localização</h2>
+
             <div class="local-card">
+
                 <div class="local-icone" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+                    <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor">
+                        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/>
+                    </svg>
                 </div>
+
                 <div class="local-info">
                     <strong>Tiquinho Barber</strong>
-                    <p class="mapa-endereco">Rua José Filho, 3481 - P. Jenipapo, Lagarto - SE, 49400-000</p>
+                    <p class="mapa-endereco">
+                        Rua José Filho, 3481 - P. Jenipapo, Lagarto - SE, 49400-000
+                    </p>
                 </div>
+
                 <div class="local-acoes">
-                    <a class="btn" href="https://www.google.com/maps/place/R.+Jos%C3%A9+Filho,+3481+-+Conj.+S%C3%A3o+Francisco,+Lagarto+-+SE,+49400-000/@-10.883451,-37.511361,187a,90y,75.14h,81.39t/data=!3m7!1e1!3m5!1sKGyhQuTh2WZHRkYuzDMtvQ!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D8.614180361769712%26panoid%3DKGyhQuTh2WZHRkYuzDMtvQ%26yaw%3D75.14246453681457!7i16384!8i8192!4m15!1m8!3m7!1s0x7101c7d2c3b886f:0x390241df71b13eb9!2sR.+Jos%C3%A9+Bonfim+dos+Santos,+Lagarto+-+SE,+49400-000" target="_blank" rel="noopener">Abrir no Google Maps</a>
-                    <a class="btn btn-ghost" href="https://www.google.com/maps/place/R.+Jos%C3%A9+Filho,+3481+-+Conj.+S%C3%A3o+Francisco,+Lagarto+-+SE,+49400-000/@-10.883451,-37.511361,187a,90y,75.14h,81.39t/data=!3m7!1e1!3m5!1sKGyhQuTh2WZHRkYuzDMtvQ!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D8.614180361769712%26panoid%3DKGyhQuTh2WZHRkYuzDMtvQ%26yaw%3D75.14246453681457!7i16384!8i8192!4m15!1m8!3m7!1s0x7101c7d2c3b886f:0x390241df71b13eb9!2sR.+Jos%C3%A9+Bonfim+dos+Santos,+Lagarto+-+SE,+49400-000" target="_blank" rel="noopener">Como chegar</a>
+                    <a class="btn"
+                        href="https://www.google.com/maps/place/R.+Jos%C3%A9+Filho,+3481+-+Conj.+S%C3%A3o+Francisco,+Lagarto+-+SE,+49400-000/@-10.883451,-37.511361,187a,90y,75.14h,81.39t/data=!3m7!1e1!3m5!1sKGyhQuTh2WZHRkYuzDMtvQ!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D8.614180361769712%26panoid%3DKGyhQuTh2WZHRkYuzDMtvQ%26yaw%3D75.14246453681457!7i16384!8i8192!4m15!1m8!3m7!1s0x7101c7d2c3b886f:0x390241df71b13eb9!2sR.+Jos%C3%A9+Bonfim+dos+Santos,+Lagarto+-+SE,+49400-000"
+                        target="_blank" rel="noopener">Abrir no Google Maps</a>
+
+                    <a class="btn btn-ghost"
+                        href="https://www.google.com/maps/place/R.+Jos%C3%A9+Filho,+3481+-+Conj.+S%C3%A3o+Francisco,+Lagarto+-+SE,+49400-000/@-10.883451,-37.511361,187a,90y,75.14h,81.39t/data=!3m7!1e1!3m5!1sKGyhQuTh2WZHRkYuzDMtvQ!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D8.614180361769712%26panoid%3DKGyhQuTh2WZHRkYuzDMtvQ%26yaw%3D75.14246453681457!7i16384!8i8192!4m15!1m8!3m7!1s0x7101c7d2c3b886f:0x390241df71b13eb9!2sR.+Jos%C3%A9+Bonfim+dos+Santos,+Lagarto+-+SE,+49400-000"
+                        target="_blank" rel="noopener">Como chegar</a>
                 </div>
+
             </div>
         </section>
+
     </main>
 
+    <!-- RODAPÉ -->
     <footer id="contato">
+
         <div class="footer-container">
+
             <div class="footer-column">
                 <h3>Sobre nós</h3>
-                <p>Barbearia com atendimento por hora marcada. Corte, barba e cuidados para quem gosta de estar sempre bem apresentado.</p>
+                <p>
+                    Barbearia com atendimento por hora marcada.
+                    Corte, barba e cuidados para quem gosta de estar sempre bem apresentado.
+                </p>
             </div>
+
             <div class="footer-column">
                 <h3>Links rápidos</h3>
                 <ul>
@@ -331,18 +453,92 @@
                     <li><a href="#localizacao">Localização</a></li>
                 </ul>
             </div>
+
             <div class="footer-column">
                 <h3>Contato</h3>
-                <p><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Rua José Filho, 3481 - P. Jenipapo, Lagarto - SE, 49400-000</p>
-                <p><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> <a href="https://wa.me/5579998658086" target="_blank" rel="noopener">(79) 998658086</a></p>
+                <p>
+                    <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                    Rua José Filho, 3481 - P. Jenipapo, Lagarto - SE, 49400-000
+                </p>
+                <p>
+                    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                    <a href="https://wa.me/5579998658086" target="_blank" rel="noopener">(79) 998658086</a>
+                </p>
             </div>
+
         </div>
+
         <div class="footer-bottom">
-            <p><a href="administrador.html">Área do administrador</a></p>
-            <p>&copy; <span id="ano">2026</span> Tiquinho Barber. Todos os direitos reservados.</p>
+            <p>
+                <a href="privacidade.html">Política de Privacidade</a> ·
+                <button type="button" class="ck-reabrir"
+                    onclick="window.TiquinhoCookies && TiquinhoCookies.abrir()">
+                    Preferências de cookies
+                </button> ·
+                <a href="administrador.html">Área do administrador</a>
+            </p>
+
+            <p>
+                &copy; <span id="ano">2026</span>
+                Tiquinho Barber. Todos os direitos reservados.
+            </p>
         </div>
+
     </footer>
 
-   <script src="js/script.js"></script>
+    <!-- BANNER DE COOKIES / LGPD -->
+  <div id="cookie-box"
+     class="tb-cookie-backdrop"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="tb-cookie-titulo"
+     aria-hidden="true">
+
+        <div class="tb-cookie-card">
+
+            <div class="tb-cookie-topo">
+                <span class="tb-cookie-icone" aria-hidden="true">🍪</span>
+
+                <div>
+                    <h2 id="tb-cookie-titulo">
+                        Configurações de Privacidade e Proteção de Dados
+                    </h2>
+
+                    <p>
+                        O Tiquinho Barber coleta dados pessoais para funcionamento da plataforma,
+                        agendamentos e melhorias do serviço. Você pode escolher aceitar todos os cookies
+                        ou apenas os essenciais para navegação.
+                    </p>
+                </div>
+            </div>
+
+            <div class="tb-cookie-acoes">
+
+                <button type="button"
+                    id="cookie-aceitar"
+                    class="tb-cookie-btn tb-cookie-btn--primario">
+                    Aceitar Todos os Cookies
+                </button>
+
+                <button type="button"
+                    id="cookie-recusar"
+                    class="tb-cookie-btn tb-cookie-btn--secundario">
+                    Aceitar Apenas Essenciais
+                </button>
+
+            </div>
+
+            <p class="tb-cookie-rodape">
+                Para configurações detalhadas e informações sobre tratamento de dados conforme a LGPD,
+                consulte nossa <a href="privacidade.html">política de privacidade</a>.
+            </p>
+
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script src="js/script.js"></script>
+    <script src="js/lgpd-cookies.js"></script>
+
 </body>
 </html>

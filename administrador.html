@@ -3,7 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Painel do Barbeiro | Tiquinho Barber</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+    <link rel="shortcut icon" href="favicon.ico">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <meta name="theme-color" content="#0a0a0c">
+    <title>Painel do Barbeiro | Tiquinho Barber</title>
   <link rel="stylesheet" href="sistema.css" />
 </head>
 <body>
@@ -75,6 +80,37 @@
     </section>
   </main>
 
+  <div id="cookie-box" class="tb-cookie-backdrop" role="dialog" aria-modal="true" aria-labelledby="tb-cookie-titulo" aria-hidden="true">
+    <div class="tb-cookie-card">
+      <div class="tb-cookie-topo">
+        <span class="tb-cookie-icone" aria-hidden="true">🍪</span>
+        <div>
+          <h2 id="tb-cookie-titulo">Configurações de Privacidade e Proteção de Dados</h2>
+          <p>
+            O Tiquinho Barber coleta dados pessoais para funcionamento da plataforma,
+            agendamentos e melhorias do serviço. Você pode escolher aceitar todos os cookies
+            ou apenas os essenciais para navegação.
+          </p>
+        </div>
+      </div>
+
+      <div class="tb-cookie-acoes">
+        <button type="button" id="cookie-aceitar" class="tb-cookie-btn tb-cookie-btn--primario">
+          Aceitar Todos os Cookies
+        </button>
+        <button type="button" id="cookie-recusar" class="tb-cookie-btn tb-cookie-btn--secundario">
+          Aceitar Apenas Essenciais
+        </button>
+      </div>
+
+      <p class="tb-cookie-rodape">
+        Para configurações detalhadas e informações sobre tratamento de dados conforme a LGPD,
+        consulte nossa <a href="privacidade.html">política de privacidade</a>.
+      </p>
+    </div>
+  </div>
+
+  <script src="js/lgpd-cookies.js"></script>
   <script type="module" src="js/admin.js"></script>
 </body>
 </html>

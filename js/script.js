@@ -112,6 +112,30 @@ document.addEventListener("DOMContentLoaded", () => {
         ordem.addEventListener("change", atualizar);
     }
 
+    // Comodidades: ao clicar em um item, mostra a informação dele
+    const botoesComodidade = document.querySelectorAll(".comodidade");
+    const infoComodidade = document.getElementById("comodidade-info");
+
+    if (botoesComodidade.length && infoComodidade) {
+        botoesComodidade.forEach((botao) => {
+            botao.addEventListener("click", () => {
+                const jaAberto = botao.getAttribute("aria-expanded") === "true";
+                botoesComodidade.forEach((b) => b.setAttribute("aria-expanded", "false"));
+
+                if (jaAberto) {
+                    infoComodidade.hidden = true;
+                    return;
+                }
+
+                botao.setAttribute("aria-expanded", "true");
+                const titulo = document.createElement("strong");
+                titulo.textContent = botao.getAttribute("aria-label") + ": ";
+                infoComodidade.replaceChildren(titulo, botao.dataset.info || "");
+                infoComodidade.hidden = false;
+            });
+        });
+    }
+
     // Ano atual no rodapé
     const ano = document.getElementById("ano");
     if (ano) {

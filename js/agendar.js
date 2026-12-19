@@ -93,18 +93,30 @@ function obterPrecoServico(item) {
 // ---------- Abas Entrar / Criar Conta ----------
 function alternarAba(modo) {
   const isLogin = modo === "login";
-  formLogin?.classList.toggle("hidden", !isLogin);
-  formCadastro?.classList.toggle("hidden", isLogin);
+
+  if (formLogin) {
+    formLogin.classList.toggle("hidden", !isLogin);
+    formLogin.hidden = !isLogin;
+  }
+  if (formCadastro) {
+    formCadastro.classList.toggle("hidden", isLogin);
+    formCadastro.hidden = isLogin;
+  }
 
   tabLogin?.classList.toggle("btn-gold", isLogin);
   tabLogin?.classList.toggle("btn-outline", !isLogin);
+  tabLogin?.setAttribute("aria-selected", String(isLogin));
 
   tabCadastro?.classList.toggle("btn-gold", !isLogin);
   tabCadastro?.classList.toggle("btn-outline", isLogin);
+  tabCadastro?.setAttribute("aria-selected", String(!isLogin));
 }
 
 tabLogin?.addEventListener("click", () => alternarAba("login"));
 tabCadastro?.addEventListener("click", () => alternarAba("cadastro"));
+
+// Garante que apenas a aba Entrar apareça inicialmente
+alternarAba("login");
 
 // ---------- Login ----------
 formLogin?.addEventListener("submit", async (e) => {
@@ -127,9 +139,15 @@ formCadastro?.addEventListener("submit", async (e) => {
   const telefone = document.getElementById("cad-telefone")?.value.trim() || "";
   const email = document.getElementById("cad-email")?.value.trim() || "";
   const senha = document.getElementById("cad-senha")?.value || "";
+  const aceite = document.getElementById("cad-aceite");
 
   if (!nome || !telefone || !email || senha.length < 6) {
     alert("Preencha todos os campos corretamente (senha com pelo menos 6 caracteres).");
+    return;
+  }
+
+  if (aceite && !aceite.checked) {
+    alert("Para criar a conta, é preciso aceitar a Política de Privacidade.");
     return;
   }
 
@@ -141,6 +159,8 @@ formCadastro?.addEventListener("submit", async (e) => {
       nome,
       telefone,
       email,
+      aceitouPoliticaEm: serverTimestamp(),
+      versaoPolitica: 1,
       criadoEm: serverTimestamp(),
     });
   } catch (err) {
@@ -444,6 +464,7 @@ onAuthStateChanged(auth, async (user) => {
       unsubscribeMeusAgendamentos();
       unsubscribeMeusAgendamentos = null;
     }
+    alternarAba("login");
     authSection?.classList.remove("hidden");
     bookingSection?.classList.add("hidden");
     btnLogout?.classList.add("hidden");
